@@ -1,0 +1,213 @@
+/* ===============================
+   VIDEO NODE (Tiptap) — CSS dedicado
+   =============================== */
+
+   .video-node-react {
+    display: block;
+    position: relative;
+    margin-block: 1rem;
+    contain: layout paint;
+    will-change: transform;
+    transform-origin: top left;
+    user-select: none;
+  }
+  
+  .video-node-react.is-selected {
+    outline: 2px solid rgba(59,130,246,.45);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+  
+  /* Desactiva interacción del media durante drag/resize */
+  .video-node-react[data-dragging="true"] iframe,
+  .video-node-react[data-dragging="true"] video,
+  .video-node-react[data-resizing="true"] iframe,
+  .video-node-react[data-resizing="true"] video {
+    pointer-events: none !important;
+  }
+  
+  .video-node-react[data-dragging="true"] {
+    z-index: 1000 !important;
+    opacity: 0.95;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    cursor: grabbing !important;
+  }
+  
+  /* Toolbar superior */
+  .video-toolbar {
+    position: absolute;
+    top: -38px;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,.95);
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 6px;
+    box-shadow: 0 6px 16px rgba(0,0,0,.08);
+    z-index: 5;
+    backdrop-filter: blur(4px);
+  }
+  
+  /* Hover controls (aparecen al pasar el mouse) */
+  .video-hover-controls {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: none;
+    gap: 6px;
+    align-items: center;
+    background: rgba(255,255,255,.95);
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 6px;
+    box-shadow: 0 6px 16px rgba(0,0,0,.08);
+    z-index: 6;
+    backdrop-filter: blur(4px);
+  }
+  .video-node-react:hover .video-hover-controls { display: inline-flex; }
+  
+  /* Botones */
+  .video-sep {
+    width: 1px;
+    height: 18px;
+    background: #e5e7eb;
+    margin-inline: 2px;
+  }
+  
+  .video-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    color: #111827;
+    font-size: 12px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .video-btn:hover { background: #f8fafc; border-color: #cbd5e1; }
+  .video-btn:active { background: #eef2ff; border-color: #a5b4fc; }
+  .video-btn svg { width: 16px; height: 16px; }
+  .video-btn.ghost { background: #fff; }
+  .video-btn.sm { min-width: 36px; font-variant-numeric: tabular-nums; }
+  
+  /* Input de ancho */
+  .video-width-input-wrapper {
+    display: flex;
+    align-items: center;
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    padding: 2px 4px;
+    min-width: 50px;
+  }
+  .video-width-input {
+    width: 35px;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 11px;
+    text-align: center;
+    color: #111827;
+    font-variant-numeric: tabular-nums;
+  }
+  .video-width-percent {
+    font-size: 10px;
+    color: #6b7280;
+    font-weight: 500;
+  }
+  
+  /* Embeds (ratio) */
+  .video-embed {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #000;
+  }
+  .video-embed-iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+  
+  /* Video archivo */
+  .video-file-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #000;
+  }
+  .video-file {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  
+  /* Skeleton */
+  .video-skeleton {
+    position: relative;
+    width: 100%;
+    background: #111827;
+    color: #cbd5e1;
+    border-radius: 10px;
+  }
+  .video-skeleton > .label {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 0.875rem;
+  }
+  
+  /* Resizer */
+  .video-resizer {
+    position: absolute;
+    right: -6px;
+    bottom: -6px;
+    width: 12px;
+    height: 12px;
+    background: rgba(59,130,246,.95);
+    border-radius: 3px;
+    cursor: nwse-resize;
+    box-shadow: 0 0 0 2px #fff;
+  }
+  
+  /* Responsive */
+  @media (max-width: 640px) {
+    .video-toolbar { display: none; }
+    .video-node-react { margin-inline: 0; }
+  }
+  
+  /* Evita scroll horizontal por transforms */
+  .ProseMirror { overflow-x: hidden; }
+  
+  /* Dark mode */
+  @media (prefers-color-scheme: dark) {
+    .video-toolbar { background: rgba(17,24,39,.85); border-color: #374151; }
+    .video-sep { background: #374151; }
+    .video-btn { background: #111827; color: #e5e7eb; border-color: #374151; }
+    .video-btn:hover { background: #1f2937; border-color: #4b5563; }
+    .video-btn:active { background: #111827; border-color: #6366f1; }
+  }
+  
+  /* Reduce motion */
+  @media (prefers-reduced-motion: reduce) {
+    .video-node-react { transition: none !important; }
+    .video-btn { transition: none !important; }
+  }
+  

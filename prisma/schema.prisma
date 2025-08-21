@@ -1,0 +1,78 @@
+// Prisma schema for the Next.js app (using SQLite for local dev)
+// You can switch provider to postgresql later by updating the datasource
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./prisma/dev.db"
+}
+
+model User {
+  id         String    @id @default(uuid())
+  rut        String    @unique
+  name       String
+  email      String    @unique
+  birthDate  DateTime
+  jobTitle   String
+  functions  String
+  avatarUrl  String?
+  isActive   Boolean   @default(true)
+  role       String    @default("user")
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  // Relations
+  news       News[]       @relation("UserNews")
+  likes      NewsLike[]
+  comments   NewsComment[]
+}
+
+model News {
+  id          String    @id @default(uuid())
+  title       String
+  description String
+  content     String
+  category    String
+  authorId    String
+  featured    Boolean   @default(false)
+  published   Boolean   @default(false)
+  imageUrl    String?
+  videoUrl    String?
+  views       Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // Relations
+  author      User      @relation("UserNews", fields: [authorId], references: [id])
+  likes       NewsLike[]
+  comments    NewsComment[]
+}
+
+model NewsLike {
+  id        String   @id @default(uuid())
+  newsId    String
+  userId    String
+  createdAt DateTime @default(now())
+
+  news      News     @relation(fields: [newsId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@unique([newsId, userId])
+}
+
+model NewsComment {
+  id        String   @id @default(uuid())
+  newsId    String
+  userId    String
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  news      News     @relation(fields: [newsId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+

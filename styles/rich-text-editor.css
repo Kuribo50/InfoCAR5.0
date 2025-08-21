@@ -1,0 +1,495 @@
+/* ========================================
+   RICH TEXT EDITOR - ESTILOS MÍNIMOS
+   ======================================== */
+
+/* Solo se mantienen estilos específicos que no se pueden hacer con Tailwind */
+
+/* ====== ÁREA DEL EDITOR ====== */
+.rich-text-editor .editor-container {
+  @apply relative min-h-[32rem] max-h-[50rem] overflow-auto bg-white;
+}
+
+.rich-text-editor .ProseMirror {
+  @apply outline-none min-h-[28rem] p-6 bg-white text-gray-900 leading-relaxed text-base;
+  /* Tipografía por defecto */
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", sans-serif;
+  font-size: 16px;
+  max-width: none;
+}
+
+.rich-text-editor .editor-placeholder {
+  @apply absolute top-6 left-6 text-gray-400 pointer-events-none text-base;
+}
+
+/* ====== DRAG HANDLE ====== */
+.rich-text-editor .drag-handle {
+  @apply absolute opacity-0 transition-opacity duration-200 z-50 cursor-grab;
+}
+
+.rich-text-editor .ProseMirror:hover .drag-handle,
+.rich-text-editor .drag-handle:hover {
+  @apply opacity-100;
+}
+
+.rich-text-editor .drag-handle.is-dragging {
+  @apply opacity-100 cursor-grabbing;
+}
+
+.rich-text-editor .drag-handle-icon {
+  @apply flex items-center justify-center w-6 h-6 bg-white border border-gray-200 rounded-md shadow-sm transition-all duration-200;
+}
+
+.rich-text-editor .drag-handle-icon:hover {
+  @apply bg-blue-50 border-blue-500 shadow-md;
+}
+
+.rich-text-editor .drag-handle-icon svg {
+  @apply w-4 h-4 text-gray-400;
+}
+
+.rich-text-editor .drag-handle-icon:hover svg {
+  @apply text-blue-500;
+}
+
+/* ====== LISTAS ====== */
+.rich-text-editor ul,
+.rich-text-editor ol {
+  @apply my-4 pl-8 list-outside block;
+}
+
+.rich-text-editor ul {
+  @apply list-disc;
+}
+
+.rich-text-editor ol {
+  @apply list-decimal;
+}
+
+.rich-text-editor li {
+  @apply list-item m-0 p-0 text-gray-900 leading-5 relative min-h-[1.2em] h-auto;
+  list-style: revert;
+  margin-top: 0.2em !important;
+  margin-bottom: 0.2em !important;
+}
+
+/* Listas anidadas */
+.rich-text-editor ul ul {
+  @apply list-outside my-1 pl-6;
+  list-style-type: circle !important;
+}
+
+.rich-text-editor ul ul ul {
+  list-style-type: square !important;
+}
+
+.rich-text-editor ol ol {
+  @apply list-outside my-1 pl-6;
+  list-style-type: lower-alpha !important;
+}
+
+.rich-text-editor ol ol ol {
+  list-style-type: lower-roman !important;
+}
+
+/* ====== TASK LISTS (alineado con bullets/ordenadas) ====== */
+/* taskList/taskItem eliminados */
+
+/* ====== ENCUESTAS ====== */
+.rich-text-editor .poll-container {
+  @apply my-4 relative z-[1000];
+}
+
+.rich-text-editor .poll-card {
+  @apply bg-gradient-to-br from-blue-50 to-indigo-50 border-l-4 border-blue-600 rounded-lg shadow-lg transition-all duration-200 max-w-3xl relative;
+}
+
+.rich-text-editor .poll-card:hover {
+  @apply shadow-xl;
+}
+
+.rich-text-editor .poll-card.editing {
+  @apply ring-2 ring-blue-300;
+}
+
+.rich-text-editor .poll-header {
+  @apply p-3 border-b border-blue-200;
+}
+
+.rich-text-editor .poll-title {
+  @apply flex items-center justify-between;
+}
+
+.rich-text-editor .poll-title-left {
+  @apply flex items-center gap-3 text-blue-800;
+}
+
+.rich-text-editor .poll-title-text {
+  @apply text-base font-semibold;
+}
+
+.rich-text-editor .poll-badge {
+  @apply text-xs py-1 px-2 rounded-full font-medium;
+}
+
+.rich-text-editor .poll-badge.unsaved {
+  @apply text-amber-600 bg-amber-100 border border-amber-200;
+}
+
+.rich-text-editor .poll-actions {
+  @apply flex gap-1;
+}
+
+.rich-text-editor .poll-btn {
+  @apply w-8 h-8 p-0 border-0 rounded bg-transparent cursor-pointer transition-all duration-200 flex items-center justify-center;
+}
+
+.rich-text-editor .poll-btn.edit {
+  @apply text-blue-600;
+}
+
+.rich-text-editor .poll-btn.edit:hover {
+  @apply bg-blue-50 text-blue-700;
+}
+
+.rich-text-editor .poll-btn.delete {
+  @apply text-red-600;
+}
+
+.rich-text-editor .poll-btn.delete:hover {
+  @apply bg-red-50 text-red-700;
+}
+
+.rich-text-editor .poll-content {
+  @apply p-4;
+}
+
+.rich-text-editor .poll-question {
+  @apply text-lg font-semibold text-gray-900 mb-4;
+}
+
+.rich-text-editor .poll-options {
+  @apply flex flex-col gap-3;
+}
+
+.rich-text-editor .poll-option {
+  @apply w-full text-left p-4 rounded-lg border-2 border-transparent bg-white cursor-pointer transition-all duration-200 relative overflow-hidden;
+}
+
+.rich-text-editor .poll-option:hover {
+  @apply border-blue-200 bg-gray-50 shadow-sm;
+}
+
+.rich-text-editor .poll-option.voted {
+  @apply border-blue-600 bg-blue-50 text-blue-800 shadow-lg scale-[1.02];
+}
+
+.rich-text-editor .poll-option-content {
+  @apply flex items-center justify-between relative z-10;
+}
+
+.rich-text-editor .poll-option-left {
+  @apply flex items-center gap-3;
+}
+
+.rich-text-editor .poll-option-number {
+  @apply w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold bg-gray-200 text-gray-500;
+}
+
+.rich-text-editor .poll-option.voted .poll-option-number {
+  @apply bg-blue-600 text-white;
+}
+
+.rich-text-editor .poll-option-text {
+  @apply font-medium;
+}
+
+.rich-text-editor .poll-option-stats {
+  @apply flex items-center gap-3 text-sm;
+}
+
+.rich-text-editor .poll-option-votes {
+  @apply text-gray-500;
+}
+
+.rich-text-editor .poll-option-percentage {
+  @apply font-bold text-blue-800 min-w-[3rem] text-right;
+}
+
+.rich-text-editor .poll-progress {
+  @apply absolute bottom-0 left-0 h-3 bg-gradient-to-r from-blue-600 to-blue-400 rounded-bl-lg transition-all duration-500;
+}
+
+.rich-text-editor .poll-progress.voted {
+  @apply from-blue-800 to-blue-600;
+}
+
+.rich-text-editor .poll-progress::after {
+  @apply absolute inset-0 bg-white/20;
+  content: '';
+  animation: poll-shimmer 2s infinite;
+}
+
+@keyframes poll-shimmer {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.4; }
+}
+
+.rich-text-editor .poll-total {
+  @apply text-center p-3 border-t border-blue-200 bg-slate-100 rounded-b-lg font-semibold text-gray-500;
+}
+
+/* ====== FORMULARIO DE ENCUESTA ====== */
+.rich-text-editor .poll-form {
+  @apply flex flex-col gap-4;
+}
+
+.rich-text-editor .poll-form-group {
+  @apply flex flex-col gap-2;
+}
+
+.rich-text-editor .poll-form-label {
+  @apply text-sm font-semibold text-gray-900;
+}
+
+.rich-text-editor .poll-form-input {
+  @apply p-2 border border-blue-200 rounded-md bg-white text-gray-900 text-sm transition-all duration-200;
+}
+
+.rich-text-editor .poll-form-input:focus {
+  @apply outline-none border-blue-600 ring-2 ring-blue-300;
+}
+
+.rich-text-editor .poll-form-option {
+  @apply flex gap-2 items-center;
+}
+
+.rich-text-editor .poll-form-option-number {
+  @apply flex-shrink-0 w-8 h-10 flex items-center justify-center bg-blue-50 text-blue-800 rounded-md text-sm font-semibold;
+}
+
+.rich-text-editor .poll-form-actions {
+  @apply flex gap-2 pt-2 border-t border-gray-200;
+}
+
+.rich-text-editor .poll-form-btn {
+  @apply h-8 px-4 rounded-md text-xs font-medium cursor-pointer transition-all duration-200 flex items-center gap-1 border-0;
+}
+
+.rich-text-editor .poll-form-btn.primary {
+  @apply bg-blue-600 text-white;
+}
+
+.rich-text-editor .poll-form-btn.primary:hover {
+  @apply bg-blue-700;
+}
+
+.rich-text-editor .poll-form-btn.primary:disabled {
+  @apply opacity-50 cursor-not-allowed;
+}
+
+.rich-text-editor .poll-form-btn.secondary {
+  @apply bg-transparent text-gray-900 border border-gray-200;
+}
+
+.rich-text-editor .poll-form-btn.secondary:hover {
+  @apply bg-gray-50;
+}
+
+/* ====== IMÁGENES ====== */
+.rich-text-editor .image-node {
+  @apply relative my-4 transition-all duration-200;
+}
+
+.rich-text-editor .image-node:hover {
+  @apply shadow-lg;
+}
+
+.rich-text-editor .image-node.selected {
+  @apply ring-2 ring-blue-600 ring-opacity-50;
+}
+
+.rich-text-editor .image-handle {
+  @apply absolute -top-3 -left-3 bg-emerald-600 text-white p-1.5 rounded-full shadow-lg cursor-move z-20 transition-all duration-200 opacity-0;
+}
+
+.rich-text-editor .image-node:hover .image-handle,
+.rich-text-editor .image-handle:hover {
+  @apply opacity-100;
+}
+
+.rich-text-editor .image-handle:hover {
+  @apply scale-110;
+}
+
+/* ====== VIDEO ====== */
+.rich-text-editor .video-node,
+.rich-text-editor video {
+  @apply my-4 w-full block;
+}
+
+.rich-text-editor video {
+  height: auto;
+}
+
+/* ====== TABLAS ====== */
+.rich-text-editor table {
+  @apply border-collapse my-4 w-full border-2 border-gray-600;
+}
+
+.rich-text-editor th,
+.rich-text-editor td {
+  @apply border border-gray-400 p-3 text-left;
+}
+
+.rich-text-editor th {
+  @apply bg-gray-50 font-semibold text-gray-900;
+}
+
+.rich-text-editor td {
+  @apply bg-white;
+}
+
+/* ====== BLOCKQUOTES ====== */
+.rich-text-editor blockquote {
+  @apply border-l-4 border-blue-600 my-4 p-4 bg-gray-50 rounded-r-lg italic text-gray-600;
+}
+
+/* ====== ENLACES ====== */
+.rich-text-editor a {
+  @apply text-blue-600 underline cursor-pointer transition-colors duration-200;
+}
+
+.rich-text-editor a:hover {
+  @apply text-blue-700;
+}
+
+/* ====== HEADINGS ====== */
+.rich-text-editor h1,
+.rich-text-editor h2,
+.rich-text-editor h3,
+.rich-text-editor h4,
+.rich-text-editor h5,
+.rich-text-editor h6 {
+  @apply mt-6 mb-4 font-bold text-gray-900 leading-tight;
+}
+
+.rich-text-editor h1 { @apply text-3xl; }
+.rich-text-editor h2 { @apply text-2xl; }
+.rich-text-editor h3 { @apply text-xl; }
+.rich-text-editor h4 { @apply text-lg; }
+.rich-text-editor h5 { @apply text-base; }
+.rich-text-editor h6 { @apply text-sm; }
+
+/* ====== FOOTER DEL EDITOR ====== */
+.rich-text-editor .editor-footer {
+  @apply border-t border-gray-200 px-3 py-2 bg-gray-50 text-xs text-gray-500 flex justify-between items-center;
+}
+
+.rich-text-editor .editor-stats {
+  @apply flex items-center gap-4;
+}
+
+.rich-text-editor .editor-status {
+  @apply flex items-center gap-2;
+}
+
+.rich-text-editor .status-badge {
+  @apply text-xs py-0.5 px-2 rounded-full font-medium;
+}
+
+.rich-text-editor .status-badge.editing {
+  @apply bg-blue-50 text-blue-600;
+}
+
+.rich-text-editor .status-badge.readonly {
+  @apply bg-gray-100 text-gray-500 border border-gray-200;
+}
+
+/* ====== SELECTION MENU ====== */
+.rich-text-editor .selection-menu {
+  @apply fixed z-[10000] bg-white border border-gray-200 rounded-md shadow-lg p-1;
+}
+
+.rich-text-editor .selection-menu-drag {
+  @apply flex items-center justify-between px-1 py-0.5 border-b border-gray-200 cursor-move select-none text-[10px] text-gray-400;
+}
+
+.rich-text-editor .selection-menu-controls {
+  @apply flex items-center gap-0.5 p-0.5;
+}
+
+.rich-text-editor .selection-menu-btn {
+  @apply w-6 h-6 p-0 border-0 bg-transparent rounded cursor-pointer transition-all duration-200 flex items-center justify-center text-gray-900;
+}
+
+.rich-text-editor .selection-menu-btn:hover {
+  @apply bg-gray-50 text-blue-600;
+}
+
+.rich-text-editor .selection-menu-btn.active {
+  @apply bg-blue-600 text-white;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 768px) {
+  .rich-text-editor .ProseMirror {
+    @apply p-4 text-sm;
+  }
+  
+  .rich-text-editor .poll-card {
+    @apply my-2;
+  }
+  
+  .rich-text-editor .poll-content {
+    @apply p-3;
+  }
+}
+
+/* ====== ANIMACIONES ====== */
+@keyframes fadeIn {
+  from { @apply opacity-0 -translate-y-2; }
+  to { @apply opacity-100 translate-y-0; }
+}
+
+@keyframes slideIn {
+  from { @apply -translate-x-4 opacity-0; }
+  to { @apply translate-x-0 opacity-100; }
+}
+
+.rich-text-editor .poll-card,
+.rich-text-editor .image-node,
+.rich-text-editor .selection-menu {
+  animation: fadeIn 0.2s ease-out;
+}
+.rich-text-editor .selection-menu {
+  animation: slideIn 0.2s ease-out;
+}
+
+/* ====== DRAG HANDLE (fallback global) ====== */
+/* Si el elemento se monta fuera del wrapper, aplica estilos mínimos */
+.drag-handle {
+  position: absolute;
+  z-index: 1000;
+  cursor: grab;
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.drag-handle:hover {
+  opacity: 1;
+}
+.drag-handle .drag-handle-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem; /* 24px */
+  height: 1.5rem;
+  background: #fff;
+  border: 1px solid #e5e7eb; /* gray-200 */
+  border-radius: .375rem; /* 6px */
+  box-shadow: 0 1px 2px rgba(0,0,0,.06);
+}
+.drag-handle .drag-handle-icon:hover {
+  background: #eff6ff; /* blue-50 */
+  border-color: #3b82f6; /* blue-500 */
+  box-shadow: 0 2px 6px rgba(0,0,0,.12);
+}
